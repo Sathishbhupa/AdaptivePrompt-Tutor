@@ -1,16 +1,50 @@
 # AdaptivePrompt AI Tutor
 
-An adaptive AI tutoring web application built as an MCA project. It provides a personalized Tutor mode, a separate conversational Chat mode, practice evaluation, progress tracking, and an AI provider abstraction for Gemini and Groq.
+An adaptive AI tutoring web application built as an MCA project. It provides personalized Tutor mode, a separate conversational Chat mode, practice evaluation, progress tracking, and an AI provider abstraction for Gemini and Groq.
+
+## Screenshots
+
+### Landing page
+![Landing page](docs/screenshots/01-homepage.webp)
+
+### Learning dashboard
+![Dashboard](docs/screenshots/02-dashboard.webp)
+
+### Adaptive tutor explanation
+![Tutor explanation](docs/screenshots/03-tutor-explanation.webp)
+
+### Practice and AI evaluation
+![Practice evaluation](docs/screenshots/04-practice-evaluation.webp)
+
+### Casual chat
+![Chat mode](docs/screenshots/05-chat-mode.webp)
+
+### Dashboard activity overview
+![Dashboard activity](docs/screenshots/06-dashboard-activity.webp)
 
 ## Features
 
 - **Adaptive Tutor:** structured explanations, adaptive learning context and selected prompt strategies.
-- **Practice & evaluation:** practice prompts with AI feedback.
+- **Practice & evaluation:** practice prompts with AI feedback and scoring.
 - **Chat mode:** separate chat sessions and history.
 - **Progress & gamification:** XP, streaks, activity and practice tracking.
 - **Factuality layer:** backend-supported factuality checking.
 - **Authentication:** Supabase authentication and backend JWT verification.
 - **Provider abstraction:** Gemini and Groq configurable from backend environment settings.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Student] --> B[Next.js Frontend]
+    B --> C[Supabase Auth]
+    B --> D[FastAPI Backend]
+    D --> E[Prompt Strategy / Tutor Logic]
+    E --> F[Gemini or Groq]
+    D --> G[Fact-check / Evaluation]
+    D --> H[Supabase PostgreSQL]
+    H --> I[Sessions, Progress, Practice, XP]
+```
 
 ## Technology stack
 
@@ -28,83 +62,69 @@ frontend/              Next.js application
 backend/               FastAPI service
 supabase/migrations/    SQL migrations
 scripts/               Release verification scripts
-README.md              Project overview and setup
+docs/screenshots/       Project UI screenshots
+README.md               Project overview and setup
 RUNBOOK.md              Run and verification guide
 SUPABASE_SETUP.md       Supabase setup instructions
 ```
 
 ## Getting started
 
-### 1. Requirements
-
-- Python 3.10+ (use a version compatible with the packages in `backend/requirements.txt`)
+### Requirements
+- Python 3.10+ (use a version compatible with packages in `backend/requirements.txt`)
 - Node.js and npm
-- A Supabase project
+- Supabase project
 - Gemini and/or Groq API key
 
-### 2. Configure environment variables
+### Configure environment variables
+Copy `backend/.env.example` to `backend/.env` and `frontend/.env.local.example` to `frontend/.env.local`, then populate required values. Never commit secrets.
 
-Copy `backend/.env.example` to `backend/.env` and `frontend/.env.local.example` to `frontend/.env.local`, then populate the required values. Never commit secrets.
+Backend (`backend/.env`): `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (backend only), `GEMINI_API_KEY` and/or `GROQ_API_KEY`, `CORS_ORIGINS`.
 
-Backend (`backend/.env`):
+Frontend (`frontend/.env.local`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_API_URL` (local: `http://localhost:8000`).
 
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY` (backend only)
-- `SUPABASE_JWT_SECRET` (only for legacy JWT signing, if needed)
-- `GEMINI_API_KEY` and/or `GROQ_API_KEY`
-- `CORS_ORIGINS`
+### Set up Supabase
+Follow [`SUPABASE_SETUP.md`](SUPABASE_SETUP.md) and apply the SQL migration files in `supabase/migrations/`.
 
-Frontend (`frontend/.env.local`):
-
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-- `NEXT_PUBLIC_API_URL` (for local development, `http://localhost:8000`)
-
-### 3. Set up Supabase
-
-Follow [`SUPABASE_SETUP.md`](SUPABASE_SETUP.md) and apply the SQL migration files in `supabase/migrations/` to your Supabase project. Configure authentication as documented there.
-
-### 4. Start the backend
-
+### Start the backend
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 5. Start the frontend
-
-Open a second terminal:
-
+### Start the frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-
 Open http://localhost:3000.
 
 ## Verification
-
 Refer to [`RUNBOOK.md`](RUNBOOK.md) for authentication, Tutor, Chat, factuality, provider fallback and security checks. The release verification script is available at `scripts/verify_release.py`.
 
 ## Security
-
-- Do not commit `.env`, `.env.local`, API keys, tokens, Supabase service-role keys or private user data.
+- Never commit `.env`, API keys, tokens, service-role keys or private user data.
 - Keep provider keys and Supabase service-role credentials backend-only.
-- The backend derives the authenticated user identity from the verified JWT; do not trust a user ID supplied by the frontend.
+- Derive authenticated user identity from verified JWTs; do not trust frontend-supplied user IDs.
 
-## Prompt-engineering strategies
+## Prompt strategies
+The Tutor uses prompt approaches such as persona-based scaffolding, Socratic/few-shot prompting and stepwise explanations with self-checking.
 
-The Tutor selects among prompt approaches including persona-based zero-shot scaffolding, few-shot Socratic prompting, and stepwise explanations with an internal self-check.
+## Roadmap / recommended improvements
+- Add a short demo video or GIF showing the core learning flow.
+- Add a deployment/live-demo link when available.
+- Add automated CI checks (lint, type-check, backend tests and release verification).
+- Add an issue template and pull-request template.
+- Add a license after choosing the intended reuse terms.
+- Add alt text and keep screenshot assets reasonably compressed.
 
 ## Contributing
-
 Issues and pull requests for bugs, improvements and documentation are welcome.
 
 ## License
-
 No license has been specified yet. All rights are reserved unless a license is added.
