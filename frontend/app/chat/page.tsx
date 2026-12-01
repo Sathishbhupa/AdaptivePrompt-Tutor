@@ -49,7 +49,7 @@ export default function Chat(){
  }
  const active=sessions.find(s=>s.id===sessionId);
  return <main className="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-7">
-  <div className="grid min-h-[calc(100vh-120px)] gap-4 lg:grid-cols-[300px_1fr]">
+  <div className="grid min-h-[calc(100dvh-145px)] gap-3 lg:grid-cols-[300px_1fr] sm:min-h-[calc(100vh-120px)] sm:gap-4">
    <aside className="hidden rounded-3xl border border-violet-100 bg-white p-3 shadow-sm lg:flex lg:flex-col">
     <div className="rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600 p-4 text-white">
       <div className="flex items-center justify-between"><div><p className="text-[10px] font-black uppercase tracking-[.2em] text-violet-200">Chat mode</p><h1 className="mt-1 text-lg font-black">Conversations</h1></div><MessageCircle size={23}/></div>
@@ -63,14 +63,14 @@ export default function Chat(){
       {!sessionsLoading&&!sessions.length&&<div className="p-4 text-center"><p className="text-sm font-bold text-slate-500">No saved chats</p><p className="mt-1 text-xs leading-5 text-slate-400">Start a new conversation below.</p></div>}
     </div>
    </aside>
-   <section className="relative z-20 flex min-h-[78vh] flex-col overflow-visible rounded-[2rem] border border-violet-100 bg-white shadow-xl shadow-violet-950/5">
-    <header className="relative z-40 overflow-visible rounded-t-[2rem] border-b border-violet-100 bg-gradient-to-r from-violet-50 via-white to-fuchsia-50 px-5 py-4 sm:px-7">
+   <section className="relative z-20 flex min-h-[calc(100dvh-145px)] flex-col overflow-visible rounded-[1.5rem] sm:min-h-[78vh] sm:rounded-[2rem] border border-violet-100 bg-white shadow-xl shadow-violet-950/5">
+    <header className="relative z-40 overflow-visible rounded-t-[2rem] border-b border-violet-100 bg-gradient-to-r from-violet-50 via-white to-fuchsia-50 px-3 py-3 sm:px-7 sm:py-4">
       <div className="absolute -right-10 -top-16 h-36 w-36 rounded-full bg-violet-300/30 blur-3xl"/>
       <div className="relative flex flex-wrap items-center justify-between gap-3">
-       <div className="flex min-w-0 items-center gap-3"><img src="/logo-2.png" alt="" className="h-12 w-12 float-delay"/><div className="min-w-0"><div className="flex items-center gap-2"><p className="font-black text-violet-800">AdaptivePrompt Chat</p><span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">CASUAL</span></div><p className="mt-1 truncate text-xs text-slate-500">{active?.title||'New conversation'}{loadingSession?' · Loading…':''}</p></div></div>
+       <div className="flex min-w-0 items-center gap-2 sm:gap-3"><img src="/logo-2.png" alt="" className="h-9 w-9 sm:h-12 sm:w-12 float-delay"/><div className="min-w-0"><div className="flex items-center gap-2"><p className="font-black text-violet-800">AdaptivePrompt Chat</p><span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">CASUAL</span></div><p className="mt-1 truncate text-xs text-slate-500">{active?.title||'New conversation'}{loadingSession?' · Loading…':''}</p></div></div>
        <div className="flex items-center gap-2">
         <div className="relative">
-         <button type="button" aria-haspopup="listbox" aria-expanded={providerOpen} onClick={()=>setProviderOpen(v=>!v)} className="chat-provider-trigger focus-ring inline-flex min-w-[154px] items-center justify-between gap-3 rounded-2xl border border-violet-100 bg-white px-3.5 py-2.5 text-left shadow-sm">
+         <button type="button" aria-haspopup="listbox" aria-expanded={providerOpen} onClick={()=>setProviderOpen(v=>!v)} className="chat-provider-trigger focus-ring inline-flex min-w-[120px] items-center justify-between gap-2 rounded-xl sm:min-w-[154px] sm:rounded-2xl border border-violet-100 bg-white px-3.5 py-2.5 text-left shadow-sm">
           <span className="flex items-center gap-2.5"><ProviderIcon provider={provider}/><span><span className="block text-[10px] font-bold uppercase tracking-[.12em] text-slate-400">AI provider</span><span className="block text-xs font-black text-violet-800">{providerLabel(provider)}</span></span></span>
           <ChevronDown size={15} className={`text-violet-400 transition-transform ${providerOpen?'rotate-180':''}`}/>
          </button>
@@ -80,17 +80,17 @@ export default function Chat(){
           <ProviderOption active={provider==='groq'} value="groq" title="Groq" subtitle="Fast inference" onClick={()=>selectProvider('groq')}/>
          </div>}
         </div>
-        <select aria-label="Switch conversation" value={sessionId} onChange={e=>e.target.value?loadSession(e.target.value):newChat()} className="max-w-[170px] rounded-xl border border-violet-100 bg-white px-3 py-2 text-xs font-bold text-violet-700 outline-none lg:hidden"><option value="">＋ New chat</option>{sessions.map(s=><option key={s.id} value={s.id}>{s.title||'New chat'}</option>)}</select>
+        <select aria-label="Switch conversation" value={sessionId} onChange={e=>e.target.value?loadSession(e.target.value):newChat()} className="max-w-[145px] rounded-xl border border-violet-100 bg-white px-2 py-2 text-[11px] font-bold text-violet-700 outline-none lg:hidden sm:max-w-[170px] sm:px-3 sm:text-xs"><option value="">＋ New chat</option>{sessions.map(s=><option key={s.id} value={s.id}>{s.title||'New chat'}</option>)}</select>
        </div>
       </div>
     </header>
-    <div className="relative z-10 flex-1 space-y-4 overflow-y-auto rounded-b-[2rem] bg-[radial-gradient(circle_at_top_right,#f5f3ff,transparent_35%),#fff] p-5 sm:p-7">
+    <div className="relative z-10 flex-1 space-y-4 overflow-y-auto rounded-b-[2rem] bg-[radial-gradient(circle_at_top_right,#f5f3ff,transparent_35%),#fff] p-3 sm:p-7">
       {!messages.length&&<div className="mx-auto mt-14 max-w-lg text-center fade-up"><div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 text-violet-700 shadow-sm"><MessageCircle size={28}/></div><h2 className="mt-5 text-2xl font-black">{sessionId?'This chat is empty':'What’s on your mind?'}</h2><p className="mt-2 leading-7 text-slate-500">{sessionId?'Send a message to continue this conversation.':'Start a fresh conversation, or select an older chat from the list.'}</p><div className="mt-6 flex flex-wrap justify-center gap-2 text-xs text-violet-700"><button onClick={()=>setText('Brainstorm an idea for my project')} className="rounded-full bg-violet-50 px-3 py-2 hover:bg-violet-100">Brainstorm an idea</button><button onClick={()=>setText('Help me plan my study day')} className="rounded-full bg-fuchsia-50 px-3 py-2 hover:bg-fuchsia-100">Plan my study day</button></div></div>}
       {messages.map((m,i)=><div key={m.id||i} className={`fade-up flex ${m.role==='user'?'justify-end':'justify-start'}`}><div className={`max-w-[88%] whitespace-pre-wrap rounded-3xl px-4 py-3.5 leading-7 shadow-sm ${m.role==='user'?'bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white':'border border-slate-200 bg-white text-slate-800'}`}>{m.content}</div></div>)}
       {loading&&<div className="flex items-center gap-2 text-sm font-medium text-slate-400"><Loader2 size={16} className="animate-spin"/> Thinking…</div>}
     </div>
     {error&&<p className="mx-5 mb-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-    <form onSubmit={send} className="border-t border-slate-100 bg-white p-4 sm:p-5"><div className="flex gap-2 rounded-2xl border border-violet-100 bg-violet-50/40 p-2 focus-within:border-violet-300 focus-within:bg-white"><textarea value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e as any)}}} className="focus-ring min-h-12 flex-1 resize-none border-0 bg-transparent p-2 outline-none" placeholder="Message AdaptivePrompt Chat…"/><button disabled={loading||!text.trim()} aria-label="Send message" className="button-pop self-end rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-3 font-bold text-white disabled:opacity-40"><Send size={18}/></button></div><p className="mt-2 text-[11px] text-slate-400">Enter to send · Shift+Enter for a new line</p></form>
+    <form onSubmit={send} className="sticky bottom-0 z-20 border-t border-slate-100 bg-white/95 p-3 backdrop-blur sm:static sm:p-5"><div className="flex gap-2 rounded-2xl border border-violet-100 bg-violet-50/40 p-2 focus-within:border-violet-300 focus-within:bg-white"><textarea value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(e as any)}}} className="focus-ring min-h-10 max-h-40 flex-1 resize-y text-sm sm:min-h-12 sm:text-base border-0 bg-transparent p-2 outline-none" placeholder="Message AdaptivePrompt Chat…"/><button disabled={loading||!text.trim()} aria-label="Send message" className="button-pop self-end rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-3 font-bold text-white disabled:opacity-40"><Send size={18}/></button></div><p className="mt-2 text-[11px] text-slate-400">Enter to send · Shift+Enter for a new line</p></form>
    </section>
   </div>
  </main>
