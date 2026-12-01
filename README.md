@@ -19,9 +19,6 @@ An adaptive AI tutoring web application built as an MCA project. It provides per
 ### Casual chat
 ![Chat mode](docs/screenshots/05-chat-mode.webp)
 
-### Dashboard activity overview
-![Dashboard activity](docs/screenshots/06-dashboard-activity.webp)
-
 ## Features
 
 - **Adaptive Tutor:** structured explanations, adaptive learning context and selected prompt strategies.
