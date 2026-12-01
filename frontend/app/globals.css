@@ -37,3 +37,6 @@
 @media (prefers-reduced-motion:reduce){.ai-scanline,.ai-orbit,.ai-dot,.generation-check,.provider-menu{animation:none}.card-hover,.button-pop,.provider-trigger,.provider-option{transition:none}}
 .chat-provider-trigger{position:relative;z-index:101;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.chat-provider-trigger:hover{transform:translateY(-1px);border-color:#c4b5fd;box-shadow:0 10px 25px -18px #7c3aed66}.chat-provider-menu{isolation:isolate;animation:providerIn .16s ease both;transform-origin:top right}
 @media (prefers-reduced-motion:reduce){.chat-provider-menu,.chat-provider-trigger{animation:none;transition:none}}
+
+/* Mobile-first refinements for the production shell */
+@media (max-width:640px){html,body{width:100%;overflow-x:hidden}.app-shell{min-height:100dvh}.chat-provider-menu{max-width:min(14rem,calc(100vw - 1.5rem))}.card-hover:hover{transform:none}textarea,input,select{max-width:100%}}
